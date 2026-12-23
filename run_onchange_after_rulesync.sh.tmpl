@@ -1,0 +1,15 @@
+#!/bin/sh
+# Generate the Claude Code and Copilot CLI files from ~/.config/rulesync.
+# chezmoi runs this script again when one of these hashes changes:
+# mise config: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# MCP servers: {{ includeTemplate "dot_config/rulesync/dot_rulesync/private_mcp.jsonc.tmpl" . | sha256sum }}
+{{- range (glob (joinPath .chezmoi.sourceDir "dot_config/rulesync/**")) }}
+{{-   if eq (stat .).type "file" }}
+# {{ . | trimPrefix (print $.chezmoi.sourceDir "/dot_config/rulesync/") }}: {{ include . | sha256sum }}
+{{-   end }}
+{{- end }}
+set -eu
+# New files can contain private URLs. Only the owner can read them.
+umask 077
+cd "$HOME/.config/rulesync"
+mise exec -- rulesync generate

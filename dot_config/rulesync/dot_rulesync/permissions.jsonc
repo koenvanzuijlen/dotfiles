@@ -1,0 +1,17 @@
+{
+  "permission": {},
+  // Rulesync writes these keys to ~/.claude/settings.json.
+  "claudecode": {
+    "permissions": {
+      "defaultMode": "auto"
+    },
+    "enabledPlugins": {
+      "frontend-design@claude-plugins-official": true,
+      "gopls-lsp@claude-plugins-official": true
+    }
+  },
+  // Rulesync writes these keys to ~/.copilot/settings.json.
+  "copilotcli": {
+    "defaultPermissionMode": "assisted"
+  }
+}

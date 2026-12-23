@@ -1,0 +1,14 @@
+{
+  // MCP servers for Claude Code, Copilot CLI, and Claude Desktop.
+  // Rulesync uses `enabledTools` to write the `tools` key for Copilot CLI.
+  // End each server with a comma.
+  "mcpServers": {
+    {{- if not .isWorkMachine }}
+    "home-assistant": {
+      "type": "http",
+      "url": {{ .homeAssistantMcpUrl | toJson }},
+      "enabledTools": ["*"],
+    },
+    {{- end }}
+  },
+}

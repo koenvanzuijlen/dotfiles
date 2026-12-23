@@ -1,0 +1,11 @@
+{
+  "global": true,
+  "targets": {
+    "claudecode": ["rules", "mcp", "skills", "permissions"],
+    "copilotcli": ["rules", "mcp", "skills", "permissions"]
+  },
+  // Remove skills that are no longer in the source.
+  "delete": true,
+  // Claude Code downloads the skills from claude.ai into this folder.
+  "preserveUnownedSkills": ["synced"]
+}

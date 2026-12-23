@@ -33,29 +33,31 @@ To update the Brewfile after you install or remove packages:
 
 ## AI tools
 
-chezmoi configures Claude Code, Claude Desktop, and Copilot CLI. Each item has one source:
+[Rulesync](https://github.com/dyoshikawa/rulesync) generates the global files for Claude Code and Copilot CLI. chezmoi writes the rulesync source to `~/.config/rulesync`, and runs `rulesync generate` when the source changes. chezmoi also adds the MCP servers to Claude Desktop, because rulesync does not support that app.
 
-| Item | Source |
-|---|---|
-| Global instructions | `.chezmoitemplates/writing-style.md` |
-| MCP servers | `.chezmoidata/ai.yaml` |
-| Claude Code plugins | `.chezmoidata/ai.yaml` |
-| Skills | `dot_claude/skills/` |
+| Item | Source | Used by |
+|---|---|---|
+| Global instructions | `dot_config/rulesync/dot_rulesync/rules/writing-style.md` | Claude Code, Copilot CLI |
+| Skills | `dot_config/rulesync/dot_rulesync/exact_skills/<name>/SKILL.md` | Claude Code, Copilot CLI |
+| MCP servers | `dot_config/rulesync/dot_rulesync/private_mcp.jsonc.tmpl` | Claude Code, Copilot CLI, Claude Desktop |
+| Plugins | `dot_config/rulesync/dot_rulesync/permissions.jsonc` | Claude Code |
+| Permission modes | `dot_config/rulesync/dot_rulesync/permissions.jsonc` | Claude Code, Copilot CLI |
+| Rulesync version | `dot_config/mise/config.toml` | |
 
-chezmoi changes only the MCP servers and plugins that `ai.yaml` lists. When you delete an entry from `ai.yaml`, also remove the server or plugin in each app.
+Edit the source, check the result with `chezmoi diff`, and run `chezmoi apply`.
 
-To add a skill:
+Rulesync owns the instruction files, skills, and MCP servers of Claude Code and Copilot CLI. Rulesync removes the ones that are not in the source, for example a server that you add with `claude mcp add --scope user`. Rulesync keeps the skills that Claude Code downloads from claude.ai. chezmoi also replaces the server list in Claude Desktop.
 
-1. Create `dot_claude/skills/<name>/SKILL.md`.
-1. Link the skill for Copilot CLI:
+Each `SKILL.md` starts with this header:
 
-   ```sh
-   mkdir -p private_dot_copilot/skills
-   echo "../../.claude/skills/<name>" > private_dot_copilot/skills/symlink_<name>
-   ```
-
-1. Check the result with `chezmoi diff`, and run `chezmoi apply`.
+```yaml
+---
+name: my-skill
+description: What the skill does and when to use it
+targets: ["*"]
+---
+```
 
 ## Manual steps
 
-- **Claude Desktop:** the app has no file for global instructions. Paste the content of `.chezmoitemplates/writing-style.md` into *Settings → Profile → personal preferences*. This setting syncs with your account, so do it once.
+- **Claude Desktop:** the app has no file for global instructions. Paste the content of `dot_config/rulesync/dot_rulesync/rules/writing-style.md`, without the header, into *Settings → Profile → personal preferences*. This setting syncs with your account, so do it once.

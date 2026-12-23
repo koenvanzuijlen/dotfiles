@@ -1,5 +1,0 @@
-#!/bin/sh
-# Only manage the plugins listed in .chezmoidata/ai.yaml. Claude Code owns the
-# rest of this file.
-exec jq -n --indent 2 --argjson plugins {{ .ai.claudePlugins | toJson | squote }} \
-  '([inputs][0] // {}) | .enabledPlugins += $plugins'
