@@ -1,0 +1,15 @@
+ai:
+  # MCP servers for Claude Code, Claude Desktop, and Copilot CLI.
+  # Remote server: set `url`, or set `urlFrom` to the name of a key in
+  # .chezmoidata.toml when the URL is private.
+  # Local server: set `command` and `args`.
+  # `personalOnly: true` removes the server from work machines.
+  mcpServers:
+    home-assistant:
+      urlFrom: homeAssistantMcpUrl
+      personalOnly: true
+
+  # Claude Code plugins. Set a plugin to false to disable it.
+  claudePlugins:
+    frontend-design@claude-plugins-official: true
+    gopls-lsp@claude-plugins-official: true

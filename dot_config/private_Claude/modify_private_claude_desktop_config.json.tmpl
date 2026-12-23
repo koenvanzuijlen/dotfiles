@@ -1,1 +1,1 @@
-{{ template "claude-mcp-modify.sh" (merge (dict "server" "{command: \"npx\", args: [\"-y\", \"mcp-remote\", $url]}") .) }}
+{{ template "mcp-modify.sh" (merge (dict "client" "desktop") .) }}
